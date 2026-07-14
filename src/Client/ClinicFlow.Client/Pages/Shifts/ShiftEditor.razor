@@ -1,0 +1,54 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Shifts
+@inject IShiftService ShiftService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(ShiftId.HasValue ? "ویرایش شیفت" : "شیفت جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name" Label="نام شیفت" Required="true" />
+        <MudNumericField @bind-Value="_hours" Label="طول شیفت (ساعت)" Required="true" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? ShiftId { get; set; }
+
+    private string _name = string.Empty;
+    private int _hours;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (ShiftId.HasValue)
+        {
+            var item = await ShiftService.GetByIdAsync(ShiftId.Value);
+            _name = item.Name;
+            _hours = item.Hours;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_name))
+        {
+            Snackbar.Add("نام شیفت الزامی است", Severity.Error);
+            return;
+        }
+
+        if (ShiftId.HasValue)
+            await ShiftService.UpdateAsync(ShiftId.Value, new UpdateShiftRequest(_name, _hours));
+        else
+            await ShiftService.CreateAsync(new CreateShiftRequest(_name, _hours));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

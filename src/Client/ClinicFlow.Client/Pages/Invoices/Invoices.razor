@@ -1,0 +1,28 @@
+@attribute [Route(ClientRoutes.Invoices.Index)]
+@attribute [Authorize]
+@inherits AppComponentBase
+
+<PageTitle>فاکتورها</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">مدیریت فاکتورها</MudText>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenCreateDialog" Class="mb-4">
+    افزودن فاکتور جدید
+</MudButton>
+
+<MudDataGrid T="InvoiceResponse" Items="_items" Loading="_isLoading" Hover="true" Striped="true">
+    <Columns>
+        <PropertyColumn Property="x => x.User" Title="کاربر" />
+        <PropertyColumn Property="x => x.Quantity" Title="تعداد" />
+        <PropertyColumn Property="x => x.TotalCost" Title="جمع کل" Format="N0" />
+        <PropertyColumn Property="x => x.PaidAmount" Title="پرداختی" Format="N0" />
+        <PropertyColumn Property="x => x.Discount" Title="تخفیف" />
+        <PropertyColumn Property="x => x.SaveTime" Title="تاریخ" Format="yyyy/MM/dd" />
+        <TemplateColumn Title="عملیات">
+            <CellTemplate>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => OpenEditDialog(context.Item)" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => DeleteItem(context.Item)" />
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+</MudDataGrid>

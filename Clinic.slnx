@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/1. Server/">
+    <Project Path="src/Server/DairyFlow.Application/Clinic.Application.csproj" />
+    <Project Path="src/Server/DairyFlow.Server/Clinic.Server.csproj" />
+  </Folder>
+  <Folder Name="/2. Client/">
+    <Project Path="src/Client/DairyFlow.Client/Clinic.Client.csproj" />
+  </Folder>
+  <Folder Name="/3. Shared/">
+    <Project Path="src/Shared/DairyFlow.Sdk.Shared/Clinic.Sdk.Shared.csproj" />
+    <Project Path="src/Shared/DairyFlow.Shared/Clinic.Shared.csproj" />
+  </Folder>
+  <Folder Name="/4. Core/">
+    <Project Path="src/Core/DairyFlow.Domain/Clinic.Domain.csproj" />
+    <Project Path="src/Core/DairyFlow.Infrastructure/Clinic.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/5. Sdk/">
+    <Project Path="src/Sdk/DairyFlow.Sdk.Server.Api/Clinic.Sdk.Server.Api.csproj" />
+    <Project Path="src/Sdk/DairyFlow.Sdk.Server.Application/Clinic.Sdk.Server.Application.csproj" />
+    <Project Path="src/Sdk/DairyFlow.Sdk.Server.Domain/Clinic.Sdk.Server.Domain.csproj" />
+    <Project Path="src/Sdk/DairyFlow.Sdk.Server.Infrastructure/Clinic.Sdk.Server.Infrastructure.csproj" />
+    <Project Path="src/Sdk/DairyFlow.Sdk.Server.Shared/Clinic.Sdk.Server.Shared.csproj" />
+  </Folder>
+  <Folder Name="/6. Tests/" />
+</Solution>

@@ -1,0 +1,18 @@
+@inherits LayoutComponentBase
+
+<PageTitle>Clinic</PageTitle>
+
+<MudRTLProvider RightToLeft="true">
+    <MudThemeProvider @ref="_mudThemeProvider" Theme="@ThemeService?.CurrentTheme" @bind-IsDarkMode="IsDarkMode" />
+    <MudPopoverProvider />
+    <MudDialogProvider BackgroundClass="blur" BackdropClick="false" />
+    <MudSnackbarProvider />
+
+    @Body
+
+    <div id="blazor-error-ui" data-nosnippet>
+        خطایی در حین اجرای برنامه رخ داد
+        <a href="." class="reload">بارگیری مجدد</a>
+        <span class="dismiss">🗙</span>
+    </div>
+</MudRTLProvider>

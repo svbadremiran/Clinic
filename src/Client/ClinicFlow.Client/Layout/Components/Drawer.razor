@@ -1,0 +1,86 @@
+@inherits AppComponentBase
+
+<MudDrawer Open="IsDrawerOpen" OpenChanged="IsDrawerOpenChanged" Variant="DrawerVariant.Temporary" ClipMode="DrawerClipMode.Never" Elevation="0" Class="@($"fancy-drawer {(ThemeService.IsDarkMode ? "dark-mode" : "light-mode")}")">
+    @* User Profile Section *@
+    <div class="drawer-header px-6 pt-5 pb-3 d-flex flex-column align-center justify-center">
+        <MudBadge Color="Color.Success" Overlap="true" Dot="IsAuthenticated" Bordered="true" Origin="Origin.BottomRight" Class="mb-3">
+            <MudAvatar Color="Color.Primary" Size="Size.Large" Class="profile-avatar" Elevation="2">
+                @AvatarText
+            </MudAvatar>
+        </MudBadge>
+        <MudText Typo="Typo.subtitle1" Class="font-bold mb-0">@DisplayName</MudText>
+        <MudText Typo="Typo.caption" Class="mud-text-secondary">@UserName</MudText>
+        @if (IsAuthenticated && !string.IsNullOrEmpty(UserRolesText))
+        {
+            <MudText Typo="Typo.caption" Class="mud-text-primary font-semibold mt-1">@UserRolesText</MudText>
+        }
+    </div>
+
+    @* Color Palette Selector *@
+    <div class="drawer-palette px-6 pt-3 pb-2 d-flex flex-column align-center justify-center">
+        <div class="d-flex gap-2 justify-center flex-wrap">
+            <div class="palette-collection">
+                @{
+                    var predefinedColors = new Dictionary<string, string>
+                    {
+                        { BuiltInThemes.EnterpriseBlue, "#2563EB" },
+                        { BuiltInThemes.EnterpriseSlate, "#334155" },
+                        { BuiltInThemes.EnterpriseTeal, "#0F766E" },
+                        { BuiltInThemes.EnterpriseIndigo, "#4F46E5" }
+                    };
+                }
+                @foreach (var color in predefinedColors)
+                {
+                    <div class="palette-dot @(ThemeService.CurrentPalette == color.Key ? "selected" : "")"
+                         style="background-color:@color.Value"
+                         @onclick="@(() => SetPalette(color.Key))">
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Shortcuts *@
+    <div class="drawer-shortcuts px-6 pt-2 pb-3 d-flex justify-center gap-2">
+        @if (IsAuthenticated)
+        {
+            <MudTooltip Text="پروفایل" Placement="Placement.Left">
+                <MudIconButton Icon="@Icons.Material.Filled.Person" OnClick="NavigateToUserAccounts" Class="shortcut-btn" />
+            </MudTooltip>
+            <AuthorizeView Roles="@BuiltinRoles.Administrators">
+                <MudTooltip Text="رویدادها">
+                    <MudIconButton Icon="@Icons.Material.Filled.EventNote" Href="@ClientRoutes.Logs.Base" Class="shortcut-btn" />
+                </MudTooltip>
+            </AuthorizeView>
+        }
+        <MudTooltip Text="@(ThemeService.IsDarkMode ? "حالت روشن" : "حالت تاریک")">
+            <MudIconButton Icon="@(ThemeService.IsDarkMode ? Icons.Material.Filled.WbSunny : Icons.Material.Filled.NightsStay)" OnClick="ToggleTheme" Class="shortcut-btn" />
+        </MudTooltip>
+        @if (IsAuthenticated)
+        {
+            <MudTooltip Text="خروج">
+                <MudIconButton Icon="@Icons.Material.Filled.Logout" OnClick="Logout" Color="Color.Error" Class="shortcut-btn" />
+            </MudTooltip>
+        }
+        else
+        {
+            <MudTooltip Text="ورود به سامانه">
+                <MudIconButton Icon="@Icons.Material.Filled.Login" OnClick="Login" Color="Color.Primary" Class="shortcut-btn" />
+            </MudTooltip>
+        }
+    </div>
+
+    @* NavMenu *@
+    <div class="drawer-content px-4 pt-2">
+        <NavMenu />
+    </div>
+
+    @* Close Button *@
+    @* <div class="mt-auto px-1 d-flex justify-end">
+        <MudIconButton Variant="Variant.Outlined"
+                       Icon="@Icons.Material.Filled.ExitToApp"
+                       Color="Color.Default"
+                       OnClick="@CloseDrawer"
+                       Class="rounded-lg py-2 close-drawer-btn" />
+    </div> *@
+</MudDrawer>

@@ -1,0 +1,23 @@
+@attribute [Route(ClientRoutes.Positions.Index)]
+@attribute [Authorize]
+@inherits AppComponentBase
+
+<PageTitle>سمت‌ها</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">مدیریت سمت‌ها</MudText>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenCreateDialog" Class="mb-4">
+    افزودن سمت جدید
+</MudButton>
+
+<MudDataGrid T="PositionResponse" Items="_items" Loading="_isLoading" Hover="true" Striped="true">
+    <Columns>
+        <PropertyColumn Property="x => x.Name" Title="نام سمت" />
+        <TemplateColumn Title="عملیات">
+            <CellTemplate>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => OpenEditDialog(context.Item)" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => DeleteItem(context.Item)" />
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+</MudDataGrid>

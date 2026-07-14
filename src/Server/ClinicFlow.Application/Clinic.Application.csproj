@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Clinic.Infrastructure\Clinic.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Sdk\Clinic.Sdk.Server.Application\Clinic.Sdk.Server.Application.csproj" />
+    <ProjectReference Include="..\..\Shared\Clinic.Shared\Clinic.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

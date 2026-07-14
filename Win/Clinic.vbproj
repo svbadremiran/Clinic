@@ -1,0 +1,519 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0BA79C71-2B06-4069-A14B-78EBA6DF76E6}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>MapIdeaHub.My.MyApplication</StartupObject>
+    <RootNamespace>MapIdeaHub</RootNamespace>
+    <AssemblyName>Clinic</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <SupportUrl>https://mapideahub.com</SupportUrl>
+    <ErrorReportUrl>https://mapideahub.com</ErrorReportUrl>
+    <AutorunEnabled>true</AutorunEnabled>
+    <ApplicationRevision>4</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>true</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Clinic.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Clinic.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseWinFormsOutOfProcDesigner>True</UseWinFormsOutOfProcDesigner>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>64777DC69E4210BD92B4DA0D123D5014BB7C152B</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>Clinic_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AmirCalendar">
+      <HintPath>C:\Users\Marhid\Desktop\AmirCalendar.dll</HintPath>
+    </Reference>
+    <Reference Include="BehComponents, Version=2.2.0.0, Culture=neutral, PublicKeyToken=a36ced8ede3e7af7, processorArchitecture=MSIL">
+      <HintPath>..\packages\BehComponent.1.0.0\lib\net20\BehComponents.dll</HintPath>
+    </Reference>
+    <Reference Include="CRUFL_PersianDate">
+      <HintPath>..\..\marhid 10\schools-urmia\CRUFL_PersianDate.dll</HintPath>
+    </Reference>
+    <Reference Include="DateTimeSelector">
+      <HintPath>..\datetimeselector-1.1.2\bin\Debug\DateTimeSelector.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar2, Version=14.1.0.28, Culture=neutral, PublicKeyToken=7eb7c3a35b91de04, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\sv-badremirqn\Desktop\DevComponents DotNetBar 14.1.0.28\Crack\DevComponents.DotNetBar2.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="FastReport, Version=2021.3.12.0, Culture=neutral, PublicKeyToken=db7e5ce63278458c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Softwares\FastReport\FastReport.dll</HintPath>
+    </Reference>
+    <Reference Include="GHNet, Version=2009.12.0.0, Culture=neutral, PublicKeyToken=a9ea815332e8d0a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\marhid 18\schools-urmia\GHNet.dll</HintPath>
+    </Reference>
+    <Reference Include="GHNet.Win, Version=2009.12.0.0, Culture=neutral, PublicKeyToken=a9ea815332e8d0a1, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\marhid 18\schools-urmia\GHNet.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="HIS_OperationalMode_2_KeyA3, Version=18.0.2.2, Culture=neutral, PublicKeyToken=382bf88b7c999bee, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Sv.badremiran\Desktop\UTPTokenTest\UTPTokenTest\bin\Debug\HIS_OperationalMode_2_KeyA3.dll</HintPath>
+    </Reference>
+    <Reference Include="mCoreLib">
+      <HintPath>C:\Users\M@RHiD_VAIO\Desktop\mCoreLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PersianDatePickerControl, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\PersianDatePickerWindowsFrom.3.0.1\lib\PersianDatePickerControl.dll</HintPath>
+    </Reference>
+    <Reference Include="PersianDateTimeControl, Version=1400.5.11.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\PersianDateTimeControl.2.0.1\lib\net20\PersianDateTimeControl.dll</HintPath>
+    </Reference>
+    <Reference Include="ShamsiDatePicker, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\ShamsiDatePicker.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApplicationEvents.vb" />
+    <Compile Include="asli.Designer.vb">
+      <DependentUpon>asli.vb</DependentUpon>
+    </Compile>
+    <Compile Include="asli.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="begin.vb" />
+    <Compile Include="BimehForm.Designer.vb">
+      <DependentUpon>BimehForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="BimehForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ChangeValKadrForm.Designer.vb">
+      <DependentUpon>ChangeValKadrForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ChangeValKadrForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DarooWorkSelectForm.Designer.vb">
+      <DependentUpon>DarooWorkSelectForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DarooWorkSelectForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FactorsForm.Designer.vb">
+      <DependentUpon>FactorsForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FactorsForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GeneralBimar.vb" />
+    <Compile Include="GovahiForm.Designer.vb">
+      <DependentUpon>GovahiForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="GovahiForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HasBase.vb" />
+    <Compile Include="KasrSandogForm.Designer.vb">
+      <DependentUpon>KasrSandogForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="KasrSandogForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MembersForm.Designer.vb">
+      <DependentUpon>MembersForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="MembersForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Logger.vb" />
+    <Compile Include="MyDB.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MyDB.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="MyEnum.vb" />
+    <Compile Include="Person.vb" />
+    <Compile Include="ProgramForm.Designer.vb">
+      <DependentUpon>ProgramForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ProgramForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="GroupForm.Designer.vb">
+      <DependentUpon>GroupForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="GroupForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PardakhtForm.Designer.vb">
+      <DependentUpon>PardakhtForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PardakhtForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForm.Designer.vb">
+      <DependentUpon>ReportForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RizShiftSetting.Designer.vb">
+      <DependentUpon>RizShiftSetting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RizShiftSetting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SabetForm.Designer.vb">
+      <DependentUpon>SabetForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SabetForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SelectBimarName.Designer.vb">
+      <DependentUpon>SelectBimarName.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SelectBimarName.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SelectShiftForm.Designer.vb">
+      <DependentUpon>SelectShiftForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SelectShiftForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SematForms.Designer.vb">
+      <DependentUpon>SematForms.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SematForms.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ShiftForm.Designer.vb">
+      <DependentUpon>ShiftForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ShiftForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ShowValKadrAlert.Designer.vb">
+      <DependentUpon>ShowValKadrAlert.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ShowValKadrAlert.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tips.vb" />
+    <Compile Include="TokenClass.vb" />
+    <Compile Include="TokenForm.Designer.vb">
+      <DependentUpon>TokenForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="TokenForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserEdit.designer.vb">
+      <DependentUpon>UserEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="UserEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="program_login.Designer.vb">
+      <DependentUpon>program_login.vb</DependentUpon>
+    </Compile>
+    <Compile Include="program_login.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WeeklyPrograming.Designer.vb">
+      <DependentUpon>WeeklyPrograming.vb</DependentUpon>
+    </Compile>
+    <Compile Include="WeeklyPrograming.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WorksFrm.Designer.vb">
+      <DependentUpon>WorksFrm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="WorksFrm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WorkValsForm.Designer.vb">
+      <DependentUpon>WorkValsForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="WorkValsForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="asli.resx">
+      <DependentUpon>asli.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BimehForm.resx">
+      <DependentUpon>BimehForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ChangeValKadrForm.resx">
+      <DependentUpon>ChangeValKadrForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DarooWorkSelectForm.resx">
+      <DependentUpon>DarooWorkSelectForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FactorsForm.resx">
+      <DependentUpon>FactorsForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GovahiForm.resx">
+      <DependentUpon>GovahiForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KasrSandogForm.resx">
+      <DependentUpon>KasrSandogForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MembersForm.resx">
+      <DependentUpon>MembersForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <None Include="bimeh.json" />
+    <None Include="Clinic_TemporaryKey.pfx" />
+    <None Include="MyDB.dbml.layout">
+      <DependentUpon>MyDB.dbml</DependentUpon>
+    </None>
+    <EmbeddedResource Include="ProgramForm.resx">
+      <DependentUpon>ProgramForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>PublicVbMyResourcesResXFileCodeGenerator</Generator>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PardakhtForm.resx">
+      <DependentUpon>PardakhtForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForm.resx">
+      <DependentUpon>ReportForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RizShiftSetting.resx">
+      <DependentUpon>RizShiftSetting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SabetForm.resx">
+      <DependentUpon>SabetForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SelectBimarName.resx">
+      <DependentUpon>SelectBimarName.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SelectShiftForm.resx">
+      <DependentUpon>SelectShiftForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SematForms.resx">
+      <DependentUpon>SematForms.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShiftForm.resx">
+      <DependentUpon>ShiftForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShowValKadrAlert.resx">
+      <DependentUpon>ShowValKadrAlert.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TokenForm.resx">
+      <DependentUpon>TokenForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WeeklyPrograming.resx">
+      <DependentUpon>WeeklyPrograming.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WorksFrm.resx">
+      <DependentUpon>WorksFrm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WorkValsForm.resx">
+      <DependentUpon>WorkValsForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GroupForm.resx">
+      <DependentUpon>GroupForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserEdit.resx">
+      <DependentUpon>UserEdit.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="program_login.resx">
+      <DependentUpon>program_login.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="MyDB.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>MyDB.designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Resources\back_forms1.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\back_forms.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\abc.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bimeh.json" />
+    <None Include="Resources\ok.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cancel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Search.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\atiyeh.png" />
+    <None Include="Resources\atiyeh1.png" />
+    <Content Include="logo.ico" />
+    <Content Include="Resources\BuAli.ico" />
+    <Content Include="Resources\BuAli.jpg" />
+    <None Include="Resources\ShafiqImage.bmp" />
+    <None Include="Resources\BuAli.png" />
+    <None Include="Resources\Niko.png" />
+    <None Include="Resources\Shafaq.png" />
+    <None Include="Resources\KhajehImage.png" />
+    <None Include="Resources\BuAliImage.png" />
+    <None Include="Resources\Shafiq3.png" />
+    <None Include="Resources\adds-add-file-icon.png" />
+    <None Include="Resources\file_delete.png" />
+    <None Include="Resources\Trash.png" />
+    <None Include="Resources\20-512.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

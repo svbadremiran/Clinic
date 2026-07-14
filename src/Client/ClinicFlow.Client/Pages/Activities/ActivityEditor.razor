@@ -1,0 +1,75 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Activities
+@using Clinic.Shared.DTOs.ActivityGroups
+@inject IActivityService ActivityService
+@inject IActivityGroupService ActivityGroupService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(ActivityId.HasValue ? "ویرایش فعالیت" : "فعالیت جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name" Label="نام فعالیت" Required="true" />
+        <MudSelect T="Guid?" @bind-Value="_selectedGroupId" Label="گروه فعالیت" Required="true">
+            @foreach (var g in _groups)
+            {
+                <MudSelectItem T="Guid?" Value="@g.Id">@g.Name</MudSelectItem>
+            }
+        </MudSelect>
+        <MudNumericField @bind-Value="_freePrice" Label="قیمت آزاد" />
+        <MudSwitch @bind-Value="_hasMaterialCost" Label="هزینه وسایل" Color="Color.Primary" />
+        <MudTextField @bind-Value="_abbreviation" Label="اختصار" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? ActivityId { get; set; }
+
+    private string _name = string.Empty;
+    private Guid? _selectedGroupId;
+    private decimal? _freePrice;
+    private bool _hasMaterialCost;
+    private string? _abbreviation;
+    private List<ActivityGroupResponse> _groups = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _groups = await ActivityGroupService.GetAllAsync();
+
+        if (ActivityId.HasValue)
+        {
+            var item = await ActivityService.GetByIdAsync(ActivityId.Value);
+            _name = item.Name;
+            _selectedGroupId = item.GroupId;
+            _freePrice = item.FreePrice;
+            _hasMaterialCost = item.HasMaterialCost;
+            _abbreviation = item.Abbreviation;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_name) || !_selectedGroupId.HasValue)
+        {
+            Snackbar.Add("نام و گروه فعالیت الزامی است", Severity.Error);
+            return;
+        }
+
+        var request = new CreateActivityRequest(_name, _selectedGroupId.Value, _freePrice, _hasMaterialCost, _abbreviation);
+
+        if (ActivityId.HasValue)
+            await ActivityService.UpdateAsync(ActivityId.Value, new UpdateActivityRequest(_name, _selectedGroupId.Value, _freePrice, _hasMaterialCost, _abbreviation));
+        else
+            await ActivityService.CreateAsync(request);
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

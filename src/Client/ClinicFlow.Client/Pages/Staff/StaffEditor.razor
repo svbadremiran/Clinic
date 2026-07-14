@@ -1,0 +1,60 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Staff
+@inject IStaffService StaffService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(StaffId.HasValue ? "ویرایش عضو" : "عضو جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_firstName" Label="نام" Required="true" />
+        <MudTextField @bind-Value="_lastName" Label="نام خانوادگی" Required="true" />
+        <MudTextField @bind-Value="_title" Label="عنوان" Required="true" />
+        <MudNumericField @bind-Value="_medicalSystemNumber" Label="شماره نظام پزشکی" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? StaffId { get; set; }
+
+    private string _firstName = string.Empty;
+    private string _lastName = string.Empty;
+    private string _title = string.Empty;
+    private int _medicalSystemNumber;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (StaffId.HasValue)
+        {
+            var item = await StaffService.GetByIdAsync(StaffId.Value);
+            _firstName = item.FirstName;
+            _lastName = item.LastName;
+            _title = item.Title;
+            _medicalSystemNumber = item.MedicalSystemNumber;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_firstName) || string.IsNullOrWhiteSpace(_lastName))
+        {
+            Snackbar.Add("نام و نام خانوادگی الزامی است", Severity.Error);
+            return;
+        }
+
+        if (StaffId.HasValue)
+            await StaffService.UpdateAsync(StaffId.Value, new UpdateStaffRequest(_firstName, _lastName, _title, _medicalSystemNumber));
+        else
+            await StaffService.CreateAsync(new CreateStaffRequest(_firstName, _lastName, _title, _medicalSystemNumber));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

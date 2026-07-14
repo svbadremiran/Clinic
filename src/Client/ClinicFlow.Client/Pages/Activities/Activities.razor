@@ -1,0 +1,74 @@
+@attribute [Route(ClientRoutes.Activities.Index)]
+@attribute [Authorize]
+@inherits AppComponentBase
+
+<PageTitle>فعالیت‌ها</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">مدیریت فعالیت‌ها</MudText>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenCreateDialog" Class="mb-4">
+    افزودن فعالیت جدید
+</MudButton>
+
+<MudDataGrid T="ActivityResponse" Items="_items" Loading="_isLoading" Hover="true" Striped="true">
+    <Columns>
+        <PropertyColumn Property="x => x.Name" Title="نام فعالیت" />
+        <PropertyColumn Property="x => x.GroupName" Title="گروه" />
+        <PropertyColumn Property="x => x.FreePrice" Title="قیمت آزاد" />
+        <TemplateColumn Title="عملیات">
+            <CellTemplate>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => OpenEditDialog(context.Item)" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => DeleteItem(context.Item)" />
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+</MudDataGrid>
+
+@code {
+    private List<ActivityResponse> _items = [];
+    private bool _isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+        await base.OnInitializedAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        _isLoading = true;
+        await SendRequestAsync<IActivityService, List<ActivityResponse>>(
+            action: (service, ct) => service.GetAllAsync(ct),
+            afterSend: (response) => _items = response,
+            onFailure: () => _items = []);
+        _isLoading = false;
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var dialog = await DialogService.ShowAsync<ActivityEditor>("فعالیت جدید");
+        var result = await dialog.Result;
+        if (result is { Canceled: false })
+            await LoadDataAsync();
+    }
+
+    private async Task OpenEditDialog(ActivityResponse item)
+    {
+        var parameters = new DialogParameters { { "ActivityId", item.Id } };
+        var dialog = await DialogService.ShowAsync<ActivityEditor>("ویرایش فعالیت", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false })
+            await LoadDataAsync();
+    }
+
+    private async Task DeleteItem(ActivityResponse item)
+    {
+        var confirm = await DialogService.ShowMessageBox("حذف", "آیا از حذف این فعالیت مطمئن هستید؟", "بله", "خیر");
+        if (confirm == true)
+        {
+            await SendRequestAsync<IActivityService, ActivityResponse>(
+                action: (service, ct) => service.DeleteAsync(item.Id, ct),
+                afterSend: async (_) => await LoadDataAsync());
+        }
+    }
+}

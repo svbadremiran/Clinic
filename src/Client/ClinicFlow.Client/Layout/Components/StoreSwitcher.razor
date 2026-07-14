@@ -1,0 +1,23 @@
+@if (_isAuthenticated && _stores.Count > 1)
+{
+    <div class="store-switcher-container me-3" style="direction: rtl;">
+        <MudSelect T="Guid?" 
+                   Value="_activeStoreId" 
+                   ValueChanged="OnStoreChanged"
+                   Variant="Variant.Text" 
+                   Margin="Margin.Dense"
+                   Dense="true"
+                   Class="store-select-field"
+                   Style="min-width: 130px; max-width: 250px; background-color: rgba(var(--mud-palette-surface-rgb), 0.5); backdrop-filter: blur(8px); border-radius: 8px;">
+            @foreach (var store in _stores)
+            {
+                <MudSelectItem Value="@((Guid?)store.Id)">
+                    <div class="d-flex align-center gap-2">
+                        <MudIcon Icon="@Icons.Material.Filled.Storefront" Size="Size.Small" Color="Color.Primary" />
+                        <MudText Typo="Typo.body2">@store.Title</MudText>
+                    </div>
+                </MudSelectItem>
+            }
+        </MudSelect>
+    </div>
+}

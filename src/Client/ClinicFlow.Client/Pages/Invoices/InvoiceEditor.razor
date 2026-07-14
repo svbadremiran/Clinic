@@ -1,0 +1,111 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Invoices
+@inject IInvoiceService InvoiceService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(InvoiceId.HasValue ? "ویرایش فاکتور" : "فاکتور جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_user" Label="کاربر" Required="true" />
+        <MudNumericField @bind-Value="_quantity" Label="تعداد" Required="true" Min="0" />
+        <MudNumericField @bind-Value="_materialCost" Label="هزینه متریال" Format="N0" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudNumericField @bind-Value="_totalCost" Label="جمع کل" Format="N0" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudNumericField @bind-Value="_insuranceDeduction" Label="کسورات بیمه" Format="N0" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudNumericField @bind-Value="_paidAmount" Label="مبلغ پرداختی" Format="N0" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudNumericField @bind-Value="_discount" Label="تخفیف" Min="0" />
+        <MudNumericField @bind-Value="_cardNumber" Label="شماره کارت" />
+        <MudNumericField @bind-Value="_cardAmount" Label="مبلغ کارت" Format="N0" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudNumericField @bind-Value="_dayId" Label="شماره روز" />
+        <MudNumericField @bind-Value="_insuranceId" Label="شماره بیمه" />
+        <MudNumericField @bind-Value="_referralType" Label="نوع ارجاع" />
+        <MudNumericField @bind-Value="_groupId" Label="شماره گروه" />
+        <MudNumericField @bind-Value="_positionId" Label="شماره سمت" />
+        <MudNumericField @bind-Value="_activityGroupId" Label="شماره گروه فعالیت" />
+        <MudSwitch @bind-Value="_isPrinted" Label="چاپ شده" Color="Color.Primary" />
+        <MudTextField @bind-Value="_notes" Label="یادداشت" Lines="3" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? InvoiceId { get; set; }
+
+    private string _user = string.Empty;
+    private int _quantity;
+    private decimal _materialCost;
+    private decimal _totalCost;
+    private decimal _insuranceDeduction;
+    private decimal _paidAmount;
+    private int _discount;
+    private int _cardNumber;
+    private decimal _cardAmount;
+    private int _dayId;
+    private int _insuranceId;
+    private int _referralType;
+    private int _groupId;
+    private int? _positionId;
+    private int? _activityGroupId;
+    private bool _isPrinted;
+    private string? _notes;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (InvoiceId.HasValue)
+        {
+            var item = await InvoiceService.GetByIdAsync(InvoiceId.Value);
+            _user = item.User;
+            _quantity = item.Quantity;
+            _materialCost = item.MaterialCost;
+            _totalCost = item.TotalCost;
+            _insuranceDeduction = item.InsuranceDeduction;
+            _paidAmount = item.PaidAmount;
+            _discount = item.Discount;
+            _cardNumber = item.CardNumber;
+            _cardAmount = item.CardAmount;
+            _dayId = item.DayId;
+            _insuranceId = item.InsuranceId;
+            _referralType = item.ReferralType;
+            _groupId = item.GroupId;
+            _positionId = item.PositionId;
+            _activityGroupId = item.ActivityGroupId;
+            _isPrinted = item.IsPrinted;
+            _notes = item.Notes;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_user))
+        {
+            Snackbar.Add("کاربر الزامی است", Severity.Error);
+            return;
+        }
+
+        var request = new CreateInvoiceRequest(
+            _dayId, _insuranceId, _referralType, _user, _quantity,
+            _materialCost, _totalCost, _insuranceDeduction,
+            _paidAmount, DateTime.Now, _groupId, _positionId,
+            _activityGroupId, _isPrinted, _discount, _notes,
+            _cardNumber, _cardAmount);
+
+        if (InvoiceId.HasValue)
+            await InvoiceService.UpdateAsync(InvoiceId.Value, new UpdateInvoiceRequest(
+                _dayId, _insuranceId, _referralType, _user, _quantity,
+                _materialCost, _totalCost, _insuranceDeduction,
+                _paidAmount, DateTime.Now, _groupId, _positionId,
+                _activityGroupId, _isPrinted, _discount, _notes,
+                _cardNumber, _cardAmount));
+        else
+            await InvoiceService.CreateAsync(request);
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

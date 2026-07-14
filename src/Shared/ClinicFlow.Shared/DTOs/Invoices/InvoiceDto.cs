@@ -1,0 +1,5 @@
+namespace Clinic.Shared.DTOs.Invoices;
+
+public record InvoiceResponse(Guid Id, int DayId, int InsuranceId, int ReferralType, string User, int Quantity, decimal MaterialCost, decimal TotalCost, decimal InsuranceDeduction, decimal PaidAmount, DateTime SaveTime, int GroupId, int? PositionId, int? ActivityGroupId, bool IsPrinted, int Discount, string? Notes, int CardNumber, decimal CardAmount);
+public record CreateInvoiceRequest(int DayId, int InsuranceId, int ReferralType, string User, int Quantity, decimal MaterialCost, decimal TotalCost, decimal InsuranceDeduction, decimal PaidAmount, DateTime SaveTime, int GroupId, int? PositionId, int? ActivityGroupId, bool IsPrinted, int Discount, string? Notes, int CardNumber, decimal CardAmount);
+public record UpdateInvoiceRequest(int DayId, int InsuranceId, int ReferralType, string User, int Quantity, decimal MaterialCost, decimal TotalCost, decimal InsuranceDeduction, decimal PaidAmount, DateTime SaveTime, int GroupId, int? PositionId, int? ActivityGroupId, bool IsPrinted, int Discount, string? Notes, int CardNumber, decimal CardAmount);

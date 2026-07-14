@@ -1,0 +1,131 @@
+@attribute [Route(ClientRoutes.Home.Index)]
+@inherits AppComponentBase
+@using Clinic.Client.Components.Dashboard
+
+<PageTitle>داشبورد فروشگاه</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="pb-10">
+    <MudBreadcrumbs Class="px-0" Items="_breadcrumbs" MaxItems="2">
+        <SeparatorTemplate>
+            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos" Size="Size.Small" />
+        </SeparatorTemplate>
+    </MudBreadcrumbs>
+
+    @if (!StoreContext.GetStoreId().HasValue)
+    {
+        <div class="d-flex flex-column align-center justify-center py-16 px-4 rounded-xl glassy-card mt-4 w-100">
+            <MudIcon Icon="@Icons.Material.Filled.Storefront" Color="Color.Primary" Style="font-size: 5rem;" Class="mb-4" />
+            <MudText Typo="Typo.h5" GutterBottom="true" Class="font-bold">به برنامه مدیریت لبنیات Clinic خوش آمدید</MudText>
+            <MudText Class="mud-text-secondary text-center mb-6 max-w-sm">برای شروع و مشاهده داشبورد اختصاصی، لطفاً ابتدا یک فروشگاه ایجاد کرده یا از بخش مدیریت فروشگاه‌ها، فروشگاه فعال خود را انتخاب کنید.</MudText>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Store" Href="@ClientRoutes.Stores.Index" Class="rounded-lg pa-3">
+                مدیریت فروشگاه‌ها
+            </MudButton>
+        </div>
+    }
+    else if (_loading)
+    {
+        <div class="d-flex flex-column align-center justify-center py-20 gap-4">
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Large" />
+            <MudText Typo="Typo.h6" Class="mud-text-secondary">در حال بررسی اطلاعات فروشگاه ...</MudText>
+        </div>
+    }
+    else if (!_isInitialized)
+    {
+        <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="glassy-card border-error pa-6 rounded-xl shadow-sm">
+            خطا در مقداردهی اولیه برنامه. لطفاً وارد سیستم شوید.
+        </MudAlert>
+    }
+    else
+    {
+        <!-- Quick Actions Panel -->
+        <div class="mb-8">
+            <MudText Typo="Typo.subtitle2" Class="mud-text-secondary mb-3 font-bold">دسترسی سریع و عملیات</MudText>
+            <MudGrid>
+                <!-- Action 1: Create Purchase -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="ثبت خرید"
+                                   Description="خرید محصول از دامدار"
+                                   StartIcon="@Icons.Material.Filled.ShoppingCart"
+                                   Color="Color.Info"
+                                   Href="@($"{ClientRoutes.PurchaseEntries.Index}?create=true")" />
+                </MudItem>
+
+                <!-- Action 2: Create Sale -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="ثبت فروش"
+                                   Description="فروش محصول به مشتری"
+                                   StartIcon="@Icons.Material.Filled.TrendingUp"
+                                   Color="Color.Success"
+                                   Href="@($"{ClientRoutes.SaleEntries.Index}?create=true")" />
+                </MudItem>
+
+                <!-- Action 3: Create Payment -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="ثبت پرداخت"
+                                   Description="پرداخت وجه به طرف حساب"
+                                   StartIcon="@Icons.Material.Filled.Payments"
+                                   Color="Color.Warning"
+                                   Href="@($"{ClientRoutes.Payments.Index}?create=true")" />
+                </MudItem>
+
+                <!-- Action 4: Manage Customers -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="مشتریان"
+                                   Description="لیست خریداران و دامداران"
+                                   StartIcon="@Icons.Material.Filled.People"
+                                   Color="Color.Primary"
+                                   Href="@ClientRoutes.Customers.Index" />
+                </MudItem>
+
+                <!-- Action 5: Invoices -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="صورت‌حساب"
+                                   Description="صدور فاکتور دوره‌ای"
+                                   StartIcon="@Icons.Material.Filled.ReceiptLong"
+                                   Color="Color.Secondary"
+                                   Href="@ClientRoutes.Invoices.Index" />
+                </MudItem>
+
+                <!-- Action 6: Inventory -->
+                <MudItem xs="12" sm="6" md="4" lg="2">
+                    <MudActionCard Title="انبار"
+                                   Description="محصولات و موجودی انبار"
+                                   StartIcon="@Icons.Material.Filled.Inventory"
+                                   Color="Color.Dark"
+                                   Href="@ClientRoutes.Products.Index" />
+                </MudItem>
+            </MudGrid>
+        </div>
+
+        <!-- KPI Cards Grid -->
+        <div class="mb-8">
+            <StoreFinancials />
+        </div>
+
+        <!-- Charts and Alerts Row -->
+        <MudGrid Class="mb-8">
+            <!-- Line Chart: Sales vs Purchases -->
+            <MudItem xs="12" lg="8">
+                <ProductTrendChart ProductId="_singleProductId" />
+            </MudItem>
+
+            <!-- Inventory Low Stock Warning -->
+            <MudItem xs="12" lg="4">
+                <LowStockAlerts />
+            </MudItem>
+        </MudGrid>
+
+        <!-- Customer Stats and Recent Activities -->
+        <MudGrid>
+            <!-- Customer Statistics -->
+            <MudItem xs="12" lg="6">
+                <CustomerStats ProductId="@_singleProductId" ProductName="@_singleProductName" ProductUnit="@_singleProductUnit" />
+            </MudItem>
+
+            <!-- Recent Activities -->
+            <MudItem xs="12" lg="6">
+                <RecentActivities />
+            </MudItem>
+        </MudGrid>
+    }
+</MudContainer>

@@ -1,0 +1,28 @@
+@attribute [Route(ClientRoutes.CashOperations.Index)]
+@attribute [Authorize]
+@inherits AppComponentBase
+
+<PageTitle>عملیات صندوق</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">مدیریت عملیات صندوق</MudText>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenCreateDialog" Class="mb-4">
+    افزودن عملیات جدید
+</MudButton>
+
+<MudDataGrid T="CashOperationResponse" Items="_items" Loading="_isLoading" Hover="true" Striped="true">
+    <Columns>
+        <PropertyColumn Property="x => x.Title" Title="عنوان" />
+        <PropertyColumn Property="x => x.Date" Title="تاریخ" />
+        <PropertyColumn Property="x => x.Amount" Title="مبلغ" Format="N0" />
+        <PropertyColumn Property="x => x.Type" Title="نوع" />
+        <PropertyColumn Property="x => x.User" Title="کاربر" />
+        <PropertyColumn Property="x => x.Notes" Title="یادداشت" />
+        <TemplateColumn Title="عملیات">
+            <CellTemplate>
+                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => OpenEditDialog(context.Item)" />
+                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => DeleteItem(context.Item)" />
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+</MudDataGrid>

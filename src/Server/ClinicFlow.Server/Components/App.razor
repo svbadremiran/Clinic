@@ -1,0 +1,75 @@
+@using Clinic.Client.Layout
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563EB" />
+    <base href="/" />
+     
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["css/lib/bootstrap/dist/css/bootstrap.min.css"]" />
+    <link rel="stylesheet" href="@Assets["_content/MudBlazor/MudBlazor.min.css"]" />
+    <link rel="stylesheet" href="@Assets["Clinic.Server.styles.css"]" />
+    <link rel="stylesheet" href="@Assets["css/app.css"]" />
+    <link href="_content/Cropper.Blazor/cropper.min.css" rel="stylesheet" />
+
+    <ImportMap />
+    <HeadOutlet @rendermode="RenderModeForPage" />
+</head>
+
+<body>
+    @if (ShowSplash)
+    {
+        <div id="app-loading">
+            <div class="splash-screen">
+                <span class="brand-text" dir="ltr">AgriLand</span>
+                <div class="splash-progress-track">
+                    <div class="splash-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <Routes @rendermode="RenderModeForPage" />
+    <ReconnectModal />
+
+    <script>
+        window.Clinic = window.Clinic || {};
+        window.Clinic.removeSplash = function () {
+            var el = document.getElementById('app-loading');
+            if (el) {
+                el.classList.add('fade-out');
+                setTimeout(function () { el.remove(); }, 300);
+            }
+        };
+        window.Clinic.openPrintWindow = function (url) {
+            window.open(url, '_blank', 'width=1000,height=800,scrollbars=yes');
+        };
+        window.Clinic.printAndClose = function () {
+            setTimeout(function () {
+                window.print();
+                window.close();
+            }, 500);
+        };
+    </script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
+    @if (!Env.IsDevelopment())
+    {
+        <script src="@Assets["js/pwa-helper.js"]"></script>
+    }
+    <script src="@Assets["js/webauthn.js"]"></script>
+    <script src="_content/Cropper.Blazor/cropper.min.js"></script>
+    <script src="_content/Cropper.Blazor/cropperJsInterop.min.js"></script>
+</body>
+
+</html>

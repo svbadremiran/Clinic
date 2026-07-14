@@ -1,0 +1,51 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.ActivityGroups
+@inject IActivityGroupService ActivityGroupService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(ActivityGroupId.HasValue ? "ویرایش گروه" : "گروه جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name" Label="نام گروه" Required="true" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? ActivityGroupId { get; set; }
+
+    private string _name = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (ActivityGroupId.HasValue)
+        {
+            var item = await ActivityGroupService.GetByIdAsync(ActivityGroupId.Value);
+            _name = item.Name;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_name))
+        {
+            Snackbar.Add("نام گروه الزامی است", Severity.Error);
+            return;
+        }
+
+        if (ActivityGroupId.HasValue)
+            await ActivityGroupService.UpdateAsync(ActivityGroupId.Value, new UpdateActivityGroupRequest(_name));
+        else
+            await ActivityGroupService.CreateAsync(new CreateActivityGroupRequest(_name));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

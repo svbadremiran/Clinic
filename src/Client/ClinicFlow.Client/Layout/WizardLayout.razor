@@ -1,0 +1,31 @@
+@inherits LayoutComponentBase
+@layout BaseLayout
+
+<div class="d-flex justify-center align-center min-vh-100 wizard-layout-bg py-6 px-4">
+    <MudContainer MaxWidth="MaxWidth.Medium" Class="mx-auto my-auto">
+        <div class="wizard-glass-card rounded-xl pa-8 shadow-2xl animate__animated animate__fadeIn">
+            @Body
+        </div>
+    </MudContainer>
+</div>
+
+<style>
+    .wizard-layout-bg {
+        background: radial-gradient(circle at 10% 20%, rgba(var(--mud-palette-primary-rgb), 0.05) 0%, rgba(var(--mud-palette-background-rgb), 1) 90%);
+        min-height: 100vh;
+    }
+    
+    .wizard-glass-card {
+        background: rgba(var(--mud-palette-surface-rgb), 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(var(--mud-palette-divider-rgb), 0.12);
+        box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.06);
+        max-width: 100%;
+        overflow-y: auto;
+    }
+
+    .shadow-2xl {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+</style>

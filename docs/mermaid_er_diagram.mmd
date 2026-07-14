@@ -1,0 +1,208 @@
+erDiagram
+    %% ============== PART 1: ASP.NET CORE IDENTITY TABLES ==============
+    Users ||--o{ UserRoles : "has roles"
+    Roles ||--o{ UserRoles : "assigned to"
+    
+    Users {
+        uuid Id PK
+        string Name
+        string Email
+        string PasswordHash
+        string PhoneNumber
+        boolean PhoneNumberConfirmed
+        boolean TwoFactorEnabled
+        boolean LockoutEnabled
+        datetimeoffset LockoutEnd
+    }
+
+    Roles {
+        uuid Id PK
+        string Name "Admin, StoreManager, Employee"
+    }
+
+    UserRoles {
+        uuid Id PK
+        uuid UserId FK
+        uuid RoleId FK
+        uuid StoreId FK
+    }
+
+    %% ============== PART 2: TENANT / STORES ==============
+    Stores ||--o{ UserRoles : "scopes role assignment"
+    Stores ||--o{ Customers : "manages"
+    Stores ||--o{ Products : "defines"
+    Stores ||--o{ ProductPrices : "defines prices"
+    Stores ||--o{ PurchaseEntries : "records purchases"
+    Stores ||--o{ SaleEntries : "records sales"
+    Stores ||--o{ InventoryAdjustments : "records inventory changes"
+    Stores ||--o{ Invoices : "issues invoices"
+    
+    Stores {
+        uuid Id PK
+        string Title
+        string Slug
+        boolean IsActive
+        datetime Timestamp
+    }
+
+    %% ============== PART 3: CUSTOMERS ==============
+    Users ||--o{ Customers : "is the primary contact/person" 
+    
+    Customers {
+        uuid Id PK
+        string FullName
+        string Code
+        string PhoneNumber
+        string Address
+        uuid UserId FK
+        uuid StoreId FK
+        boolean IsActive
+        datetime Timestamp
+    }
+
+    %% ============== PART 4: PRODUCTS & PRICES ==============
+    Products ||--o{ ProductPrices : "has historical prices"
+    
+    Products {
+        uuid Id PK
+        string Name
+        string Unit
+        uuid StoreId FK
+        boolean IsActive
+        datetime Timestamp
+    }
+
+    %% *** CHANGED HERE: BuyPrice and SellPrice in one table ***
+    ProductPrices {
+        uuid Id PK
+        uuid ProductId FK
+        decimal BuyPrice "قیمت خرید از دامدار"
+        decimal SellPrice "قیمت فروش به مشتری خرد"
+        date EffectiveDate
+        datetime Timestamp
+    }
+
+    %% ============== PART 5: CUSTOMER-SPECIFIC PRICES (Only for Buying) ==============
+    Customers ||--o{ CustomerProductPrices : "has special buy price"
+    Products ||--o{ CustomerProductPrices : "is priced for"
+    
+    CustomerProductPrices {
+        uuid Id PK
+        uuid CustomerId FK
+        uuid ProductId FK
+        decimal PricePerUnit "قیمت خرید قراردادی"
+        date EffectiveDate
+        datetime Timestamp
+    }
+
+    %% ============== PART 6: OPERATIONAL TRANSACTIONS ==============
+    Customers ||--o{ PurchaseEntries : "delivers milk/products"
+    Customers ||--o{ SaleEntries : "purchases products"
+    Products ||--o{ PurchaseEntries : "is bought"
+    Products ||--o{ SaleEntries : "is sold"
+    
+    PurchaseEntries {
+        uuid Id PK
+        uuid CustomerId FK
+        uuid ProductId FK
+        decimal Quantity
+        decimal UnitPrice "از BuyPrice یا CustomerProductPrice"
+        decimal TotalAmount
+        date EntryDate
+        string Description
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    SaleEntries {
+        uuid Id PK
+        uuid? CustomerId FK
+        uuid ProductId FK
+        decimal Quantity
+        decimal UnitPrice "از SellPrice"
+        decimal TotalAmount
+        date EntryDate
+        string Description
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    %% ============== PART 7: PAYMENTS & INVENTORY ADJUSTMENTS ==============
+    Customers ||--o{ Payments : "receives/pays money"
+    Products ||--o{ InventoryAdjustments : "is adjusted"
+    
+    Payments {
+        uuid Id PK
+        uuid CustomerId FK
+        decimal Amount
+        date PaymentDate
+        string PaymentType
+        string Description
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    InventoryAdjustments {
+        uuid Id PK
+        uuid ProductId FK
+        decimal Quantity
+        string AdjustmentType "OpeningStock, Waste, Breakage, Expired, InventoryCorrection"
+        date AdjustmentDate
+        string Description
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    %% ============== PART 8: LEDGER & ACCOUNTING ==============
+    PurchaseEntries ||--o| CustomerTransactions : "generates Debit (+)"
+    Payments ||--o| CustomerTransactions : "generates Credit (-)"
+    SaleEntries ||--o| CustomerTransactions : "generates Credit (-)" 
+    
+    CustomerTransactions ||--o{ CustomerTransactions : "self-reference for Reversal"
+
+    CustomerTransactions {
+        uuid Id PK
+        uuid CustomerId FK
+        uuid? PurchaseEntryId FK
+        uuid? PaymentId FK
+        uuid? SaleEntryId FK
+        decimal Amount
+        datetime TransactionDate
+        string Description
+        uuid? ReversalTransactionId FK
+        boolean IsReversed
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    %% ============== PART 9: INVOICING ==============
+    Customers ||--o{ Invoices : "has"
+    Invoices ||--o{ InvoiceDetails : "contains"
+
+    Invoices {
+        uuid Id PK
+        string InvoiceNumber
+        uuid CustomerId FK
+        date InvoiceDate
+        date StartDate
+        date EndDate
+        decimal TotalPurchaseAmount
+        decimal TotalPaymentAmount
+        decimal PreviousBalance
+        decimal FinalBalance
+        string Status "Finalized, Cancelled"
+        uuid StoreId FK
+        datetime Timestamp
+    }
+
+    InvoiceDetails {
+        uuid Id PK
+        uuid InvoiceId FK
+        uuid TransactionId FK
+        datetime TransactionDate
+        decimal Amount
+        string Description
+        string TransactionType
+        uuid StoreId FK
+        datetime Timestamp
+    }

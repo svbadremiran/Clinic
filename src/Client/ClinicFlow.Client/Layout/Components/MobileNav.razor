@@ -1,0 +1,186 @@
+@inherits AppComponentBase
+
+@using Clinic.Client.Pages.Customers.Components
+@using Clinic.Client.Pages.PurchaseEntries.Components
+@using Clinic.Client.Pages.SaleEntries.Components
+@using Clinic.Client.Pages.Payments.Components
+
+<div class="mobile-nav-container @Class">
+    <div class="mobile-nav-bar">
+        <NavLink href="@ClientRoutes.Home.Index" Match="NavLinkMatch.All" class="mobile-nav-item">
+            <div class="mobile-nav-icon-wrapper">
+                <MudIcon Icon="@Icons.Material.Filled.Home" />
+            </div>
+            <span class="mobile-nav-label">خانه</span>
+        </NavLink>
+
+        <NavLink href="@ClientRoutes.Customers.Index" class="mobile-nav-item">
+            <div class="mobile-nav-icon-wrapper">
+                <MudIcon Icon="@Icons.Material.Filled.People" />
+            </div>
+            <span class="mobile-nav-label">مشتریان</span>
+        </NavLink>
+
+        <!-- Middle Add Button -->
+        <div class="mobile-nav-item mobile-nav-add-btn-wrapper" @onclick="ToggleAddMenu">
+            <div class="mobile-nav-icon-wrapper mobile-nav-add-btn">
+                <MudIcon Icon="@Icons.Material.Filled.Add" />
+            </div>
+        </div>
+
+        <NavLink href="@ClientRoutes.PurchaseEntries.Index" class="mobile-nav-item">
+            <div class="mobile-nav-icon-wrapper">
+                <MudIcon Icon="@Icons.Material.Filled.Receipt" />
+            </div>
+            <span class="mobile-nav-label">خریدها</span>
+        </NavLink>
+
+        <NavLink href="@ClientRoutes.Payments.Index" class="mobile-nav-item">
+            <div class="mobile-nav-icon-wrapper">
+                <MudIcon Icon="@Icons.Material.Filled.Payment" />
+            </div>
+            <span class="mobile-nav-label">پرداخت‌ها</span>
+        </NavLink>
+    </div>
+</div>
+
+@if (_isMenuOpen)
+{
+    <!-- Backdrop Overlay with blur -->
+    <div class="mobile-nav-overlay" @onclick="CloseAddMenu"></div>
+
+    <!-- Bottom Sheet Menu -->
+    <div class="mobile-nav-bottom-sheet">
+        <div class="bottom-sheet-arrow"></div>
+        <div class="bottom-sheet-content">
+            <div class="bottom-sheet-header">
+                <MudText Typo="Typo.h6" Class="font-bold text-center mud-text-primary mb-4">ایجاد و ثبت سریع</MudText>
+            </div>
+            <div class="bottom-sheet-grid">
+                <div class="bottom-sheet-item" @onclick="AddCustomer">
+                    <div class="bottom-sheet-icon-circle customer">
+                        <MudIcon Icon="@Icons.Material.Filled.PersonAdd" />
+                    </div>
+                    <span class="bottom-sheet-label">مشتری جدید</span>
+                </div>
+
+                <div class="bottom-sheet-item" @onclick="AddPurchaseEntry">
+                    <div class="bottom-sheet-icon-circle purchase">
+                        <MudIcon Icon="@Icons.Material.Filled.AddShoppingCart" />
+                    </div>
+                    <span class="bottom-sheet-label">ثبت خرید</span>
+                </div>
+
+                <div class="bottom-sheet-item" @onclick="AddSaleEntry">
+                    <div class="bottom-sheet-icon-circle sale">
+                        <MudIcon Icon="@Icons.Material.Filled.PointOfSale" />
+                    </div>
+                    <span class="bottom-sheet-label">ثبت فروش</span>
+                </div>
+
+                <div class="bottom-sheet-item" @onclick="AddPayment">
+                    <div class="bottom-sheet-icon-circle payment">
+                        <MudIcon Icon="@Icons.Material.Filled.AddCard" />
+                    </div>
+                    <span class="bottom-sheet-label">ثبت دریافت</span>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string? Class { get; set; }
+
+    private bool _isMenuOpen;
+
+    private readonly DialogOptions _mediumDialogOptions = new()
+    {
+        CloseButton = true,
+        MaxWidth = MaxWidth.Medium,
+        FullWidth = true
+    };
+
+    private readonly DialogOptions _extraSmallDialogOptions = new()
+    {
+        CloseButton = true,
+        MaxWidth = MaxWidth.ExtraSmall,
+        FullWidth = true
+    };
+
+    private void ToggleAddMenu()
+    {
+        if (!UserId.HasValue)
+        {
+            Navigation.NavigateTo(ClientRoutes.Accounts.Login, forceLoad: true);
+            return;
+        }
+
+        _isMenuOpen = !_isMenuOpen;
+    }
+
+    private void CloseAddMenu()
+    {
+        _isMenuOpen = false;
+    }
+
+    private async Task AddCustomer()
+    {
+        CloseAddMenu();
+        var dialog = await DialogService.ShowAsync<CustomerEditor>("مشتری جدید", _mediumDialogOptions);
+        var result = await dialog.Result;
+        
+        if (result is { Canceled: false })
+        {
+            if (Navigation.Uri.Contains(ClientRoutes.Customers.Index, StringComparison.OrdinalIgnoreCase))
+            {
+                Navigation.NavigateTo(ClientRoutes.Customers.Index);
+            }
+        }
+    }
+
+    private async Task AddPurchaseEntry()
+    {
+        CloseAddMenu();
+        var dialog = await DialogService.ShowAsync<PurchaseEntryEditor>("خرید جدید", _extraSmallDialogOptions);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            if (Navigation.Uri.Contains(ClientRoutes.PurchaseEntries.Index, StringComparison.OrdinalIgnoreCase))
+            {
+                Navigation.NavigateTo(ClientRoutes.PurchaseEntries.Index);
+            }
+        }
+    }
+
+    private async Task AddSaleEntry()
+    {
+        CloseAddMenu();
+        var dialog = await DialogService.ShowAsync<SaleEntryEditor>("فروش جدید", _extraSmallDialogOptions);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            if (Navigation.Uri.Contains(ClientRoutes.SaleEntries.Index, StringComparison.OrdinalIgnoreCase))
+            {
+                Navigation.NavigateTo(ClientRoutes.SaleEntries.Index);
+            }
+        }
+    }
+
+    private async Task AddPayment()
+    {
+        CloseAddMenu();
+        var dialog = await DialogService.ShowAsync<PaymentEditor>("ثبت پرداخت جدید", _extraSmallDialogOptions);
+        var result = await dialog.Result;
+
+        if (result is { Canceled: false })
+        {
+            if (Navigation.Uri.Contains(ClientRoutes.Payments.Index, StringComparison.OrdinalIgnoreCase))
+            {
+                Navigation.NavigateTo(ClientRoutes.Payments.Index);
+            }
+        }
+    }
+}

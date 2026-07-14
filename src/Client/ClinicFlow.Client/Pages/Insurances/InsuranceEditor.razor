@@ -1,0 +1,57 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Insurances
+@inject IInsuranceService InsuranceService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(InsuranceId.HasValue ? "ویرایش بیمه" : "بیمه جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name" Label="نام بیمه" Required="true" />
+        <MudTextField @bind-Value="_tokenId" Label="شناسه توکن" Required="true" />
+        <MudSwitch @bind-Value="_isPrimary" Label="بیمه اصلی" Color="Color.Primary" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? InsuranceId { get; set; }
+
+    private string _name = string.Empty;
+    private string _tokenId = string.Empty;
+    private bool _isPrimary;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (InsuranceId.HasValue)
+        {
+            var item = await InsuranceService.GetByIdAsync(InsuranceId.Value);
+            _name = item.Name;
+            _tokenId = item.TokenId;
+            _isPrimary = item.IsPrimary;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_name) || string.IsNullOrWhiteSpace(_tokenId))
+        {
+            Snackbar.Add("نام و شناسه توکن الزامی است", Severity.Error);
+            return;
+        }
+
+        if (InsuranceId.HasValue)
+            await InsuranceService.UpdateAsync(InsuranceId.Value, new UpdateInsuranceRequest(_name, _tokenId, _isPrimary));
+        else
+            await InsuranceService.CreateAsync(new CreateInsuranceRequest(_name, _tokenId, _isPrimary));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

@@ -1,0 +1,66 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Payments
+@inject IPaymentService PaymentService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(PaymentId.HasValue ? "ویرایش پرداختی" : "پرداختی جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_staffIdText" Label="شناسه عضو" Required="true" />
+        <MudDatePicker @bind-Date="_date" Label="تاریخ" Required="true" />
+        <MudNumericField @bind-Value="_amount" Label="مبلغ" Format="N0" Required="true" Min="0" Adornment="Adornment.Start" AdornmentText="ریال" />
+        <MudTextField @bind-Value="_notes" Label="یادداشت" Lines="3" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? PaymentId { get; set; }
+
+    private string _staffIdText = string.Empty;
+    private DateTime? _date = DateTime.Today;
+    private decimal _amount;
+    private string? _notes;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (PaymentId.HasValue)
+        {
+            var item = await PaymentService.GetByIdAsync(PaymentId.Value);
+            _staffIdText = item.StaffId.ToString();
+            _date = item.Date;
+            _amount = item.Amount;
+            _notes = item.Notes;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (!Guid.TryParse(_staffIdText, out var staffId))
+        {
+            Snackbar.Add("شناسه عضو معتبر نیست", Severity.Error);
+            return;
+        }
+
+        if (!_date.HasValue)
+        {
+            Snackbar.Add("تاریخ الزامی است", Severity.Error);
+            return;
+        }
+
+        if (PaymentId.HasValue)
+            await PaymentService.UpdateAsync(PaymentId.Value, new UpdatePaymentRequest(staffId, _date.Value, _amount, _notes));
+        else
+            await PaymentService.CreateAsync(new CreatePaymentRequest(staffId, _date.Value, _amount, _notes));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

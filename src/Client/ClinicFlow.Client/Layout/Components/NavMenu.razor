@@ -1,0 +1,21 @@
+<MudNavMenu Bordered>
+    <MudNavLink href="@ClientRoutes.Home.Index" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">صفحه اصلی</MudNavLink>
+
+    <AuthorizeView Roles="@BuiltinRoles.Administrators">
+        <MudNavLink href="@ClientRoutes.UserAccounts.AccountsList" Icon="@Icons.Material.Filled.ManageAccounts">مدیریت کاربران</MudNavLink>
+    </AuthorizeView>
+
+   @*  <AuthorizeView Roles="@($"{BuiltinRoles.Administrators},{BuiltinRoles.Owner},{BuiltinRoles.Manager}")">
+        <MudNavLink href="@ClientRoutes.Stores.Index" Icon="@Icons.Material.Filled.ShoppingBag">مدیریت فروشگاه‌ها</MudNavLink>
+        <MudNavLink href="@ClientRoutes.Customers.Index" Icon="@Icons.Material.Filled.People">مدیریت مشتریان</MudNavLink>
+        <MudNavLink href="@ClientRoutes.Products.Index" Icon="@Icons.Material.Filled.ProductionQuantityLimits">مدیریت محصولات</MudNavLink>
+        <MudNavLink href="@ClientRoutes.InventoryAdjustments.Index" Icon="@Icons.Material.Filled.Warehouse">مدیریت انبار</MudNavLink>
+    </AuthorizeView>
+
+    <AuthorizeView Roles="@($"{BuiltinRoles.Administrators},{BuiltinRoles.Owner},{BuiltinRoles.Manager},{BuiltinRoles.Employee}")">
+        <MudNavLink href="@ClientRoutes.PurchaseEntries.Index" Icon="@Icons.Material.Filled.Receipt">خریدها</MudNavLink>
+        <MudNavLink href="@ClientRoutes.SaleEntries.Index" Icon="@Icons.Material.Filled.PointOfSale">فروش‌ها</MudNavLink>
+        <MudNavLink href="@ClientRoutes.Payments.Index" Icon="@Icons.Material.Filled.Payment">پرداخت‌ها</MudNavLink>
+        <MudNavLink href="@ClientRoutes.Invoices.Index" Icon="@Icons.Material.Filled.ReceiptLong">صورت‌حساب‌ها</MudNavLink>
+    </AuthorizeView> *@
+</MudNavMenu>

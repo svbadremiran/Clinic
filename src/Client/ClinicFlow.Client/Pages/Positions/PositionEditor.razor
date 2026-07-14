@@ -1,0 +1,51 @@
+@using Clinic.Shared.Abstractions
+@using Clinic.Shared.DTOs.Positions
+@inject IPositionService PositionService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(PositionId.HasValue ? "ویرایش سمت" : "سمت جدید")</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_name" Label="نام سمت" Required="true" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">لغو</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">ذخیره</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Guid? PositionId { get; set; }
+
+    private string _name = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (PositionId.HasValue)
+        {
+            var item = await PositionService.GetByIdAsync(PositionId.Value);
+            _name = item.Name;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (string.IsNullOrWhiteSpace(_name))
+        {
+            Snackbar.Add("نام سمت الزامی است", Severity.Error);
+            return;
+        }
+
+        if (PositionId.HasValue)
+            await PositionService.UpdateAsync(PositionId.Value, new UpdatePositionRequest(_name));
+        else
+            await PositionService.CreateAsync(new CreatePositionRequest(_name));
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+}

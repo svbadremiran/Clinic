@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 21, 24.625" name="MyDB">
+  <DataContextMoniker Name="/MyDBDataContext" />
+  <nestedChildShapes>
+    <classShape Id="0d1c5817-c501-428f-8893-4e3dc2d70ccb" absoluteBounds="0.75, 0.75, 2, 1.9631982421875">
+      <DataClassMoniker Name="/MyDBDataContext/BarnamehMahaneh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0d2c072c-16b3-4734-91cd-2fcc7ea5b222" absoluteBounds="0.765, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6d7e4075-0a8d-463d-b166-574c0ff8942c" absoluteBounds="6.25, 12.25, 2, 2.3478011067708344">
+      <DataClassMoniker Name="/MyDBDataContext/WorkVal" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e135752f-df39-41fa-b512-daab3d1054ee" absoluteBounds="6.265, 12.71, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c76f4aa6-b2d8-4eb6-a5a4-f589e476dfce" absoluteBounds="9.25, 8.25, 2, 4.4631168619791666">
+      <DataClassMoniker Name="/MyDBDataContext/Factor" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7ae417cf-9341-4134-82c5-07a3ee840a14" absoluteBounds="9.265, 8.71, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="24185188-e3a1-4f3a-b8f7-563c6d6c693e" absoluteBounds="12, 10.75, 2, 1.7708968098958344">
+      <DataClassMoniker Name="/MyDBDataContext/FactorSahm" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a21ecaea-5bad-48d8-bdf4-da35f0b69343" absoluteBounds="12.015, 11.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f7a4a737-bd0a-47b0-be36-3953506a21c8" absoluteBounds="0.75, 7.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/MyDBDataContext/Group" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7e7c0b24-848f-4b40-984a-607cc069550b" absoluteBounds="0.765, 8.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1e02b72c-fccc-4ad0-affd-4f24103d9e33" absoluteBounds="14.5, 14, 2, 2.5401025390625005">
+      <DataClassMoniker Name="/MyDBDataContext/Hozor" />
+      <nestedChildShapes>
+        <elementListCompartment Id="65672587-a04e-42ca-a8b4-94a7db46fc49" absoluteBounds="14.515, 14.46, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="25a2faf7-ad90-4162-a83a-51ca37ae062a" absoluteBounds="9.75, 0.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/MyDBDataContext/Kasr" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b204f5ad-679d-40ad-8865-6111be092460" absoluteBounds="9.765, 1.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4b09a3e6-f727-4824-88db-b1f6dd864555" absoluteBounds="3.5, 12.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/MyDBDataContext/ListDaroo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="60aa3aa1-8c88-431f-8cd6-c2cb060fc6fd" absoluteBounds="3.515, 13.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="776848ba-21e8-4e43-83d9-26495db6d244" absoluteBounds="11.5, 13.625, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/MyDBDataContext/Member_Semat" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e0747eae-117c-4efe-9242-c2a57f2738cc" absoluteBounds="11.515, 14.085, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="349e9773-fcb7-4ace-af1f-e6200d94f309" absoluteBounds="8.75, 16.75, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/MyDBDataContext/MemberDarmanghah" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c7a22828-6005-4afd-b52a-4bd9701d2e18" absoluteBounds="8.765, 17.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b1902763-81ba-4f80-9160-eebf427b8983" absoluteBounds="12, 8.375, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/MyDBDataContext/MosharekatInfactor" />
+      <nestedChildShapes>
+        <elementListCompartment Id="24bb1efb-6a2b-4ca0-961d-a0242951334e" absoluteBounds="12.015, 8.835, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="97e9c1f4-0614-4440-9d50-2c6a58035189" absoluteBounds="11.5, 18.75, 2, 1.7708968098958309">
+      <DataClassMoniker Name="/MyDBDataContext/Pardakht" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d07734c8-e72e-491d-a9c8-fc3fb0f241d9" absoluteBounds="11.515, 19.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="768d50d1-797f-4d8a-b44f-dfcf64b7da55" absoluteBounds="3.75, 0.75, 2, 1.3862939453125">
+      <DataClassMoniker Name="/MyDBDataContext/RizSetting" />
+      <nestedChildShapes>
+        <elementListCompartment Id="50a73900-28bd-414e-9be3-3a285eb90870" absoluteBounds="3.765, 1.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="dc68ba71-2c70-40fc-96f8-e481b854971d" absoluteBounds="3.5, 6.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/MyDBDataContext/Semat_Work" />
+      <nestedChildShapes>
+        <elementListCompartment Id="17cc0084-b7e5-45c5-9d84-8c7f10f04a0b" absoluteBounds="3.515, 7.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" absoluteBounds="0.75, 5.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/MyDBDataContext/Semat" />
+      <nestedChildShapes>
+        <elementListCompartment Id="13803684-2896-423c-babd-3b31bb6d8c4a" absoluteBounds="0.765, 6.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5603576f-5b91-4eef-82d9-38c3137d7f7a" absoluteBounds="11.75, 16.5, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/MyDBDataContext/Shift" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b8b4ea71-4a28-4439-8328-19c47ebb4098" absoluteBounds="11.765, 16.96, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="aca960df-e182-40a2-90fe-293a4d195fef" absoluteBounds="15.5, 11, 2, 1.7708968098958344">
+      <DataClassMoniker Name="/MyDBDataContext/ShiftSematVal" />
+      <nestedChildShapes>
+        <elementListCompartment Id="53a20388-5877-472f-b338-d93a717a1f6e" absoluteBounds="15.515, 11.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0e8e3216-185c-49fd-9ce5-cdc2d502d83d" absoluteBounds="12.75, 0.75, 2, 1.9631982421875003">
+      <DataClassMoniker Name="/MyDBDataContext/TempBrKadr" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7316ccdb-4c4e-4b49-b714-aef7163c94f7" absoluteBounds="12.765, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="65d6c38f-5102-4d6a-8f59-fa96f885d4a5" absoluteBounds="12.75, 3.75, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/MyDBDataContext/TempBrMahaneh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7601a0fa-6367-416f-be69-e6630c62d0af" absoluteBounds="12.765, 4.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="daf5a61e-9adb-4ca2-80d3-06cc03041d0e" absoluteBounds="15.75, 0.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/MyDBDataContext/TempFish" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a01c03bd-84d2-4b8d-9d6a-f10ade7a2cbd" absoluteBounds="15.765, 1.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="88971efa-fb17-4fa8-976f-b62859a686f0" absoluteBounds="15.75, 3.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/MyDBDataContext/TempGroup" />
+      <nestedChildShapes>
+        <elementListCompartment Id="60483c7d-f3c8-4d57-bdfd-bd4212446b76" absoluteBounds="15.765, 4.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0057365e-60ae-4169-9b14-d03952dbe1f3" absoluteBounds="18.75, 0.75, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/MyDBDataContext/TempShiftVaz" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1a3ec918-56b2-4101-a7b3-2694767acf86" absoluteBounds="18.765, 1.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8ade4d07-2cdf-4229-89f0-650a088dac34" absoluteBounds="0.75, 18.75, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/MyDBDataContext/TempValShift" />
+      <nestedChildShapes>
+        <elementListCompartment Id="36b5764c-9888-4c49-93db-a85a645ee436" absoluteBounds="0.765, 19.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="09fbc2a1-c66c-429c-841c-4b066dcbf85a" absoluteBounds="6.25, 9.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/MyDBDataContext/WorkDaroo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2e0d5206-c443-4183-93f6-89633c315580" absoluteBounds="6.265, 10.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="619aae53-245d-4ff5-a55c-0e1910459db6" absoluteBounds="3.5, 9.5, 2, 1.9631982421874987">
+      <DataClassMoniker Name="/MyDBDataContext/Work" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c37bf01a-7dab-4bdf-ac90-0e9307645eb0" absoluteBounds="3.515, 9.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(11.25 : 11.6354484049479); (11.6354166666667 : 11.6354484049479 : JumpStart); (11.8020833333333 : 11.6354484049479 : JumpEnd); (12 : 11.6354484049479)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Factor/Factor_FactorSahm" />
+      <nodes>
+        <classShapeMoniker Id="c76f4aa6-b2d8-4eb6-a5a4-f589e476dfce" />
+        <classShapeMoniker Id="24185188-e3a1-4f3a-b8f7-563c6d6c693e" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.75 : 18.1488782863214); (15.76562625 : 18.1488782863214); (15.76562625 : 16.5401025390625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/MemberDarmanghah/MemberDarmanghah_Hozor" />
+      <nodes>
+        <classShapeMoniker Id="349e9773-fcb7-4ace-af1f-e6200d94f309" />
+        <classShapeMoniker Id="1e02b72c-fccc-4ad0-affd-4f24103d9e33" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(9.75 : 16.75); (9.75 : 14.2219962565104); (11.5 : 14.2219962565104)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/MemberDarmanghah/MemberDarmanghah_Member_Semat" />
+      <nodes>
+        <classShapeMoniker Id="349e9773-fcb7-4ace-af1f-e6200d94f309" />
+        <classShapeMoniker Id="776848ba-21e8-4e43-83d9-26495db6d244" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(11.25 : 9.16429768880208); (11.6354166666667 : 9.16429768880208 : JumpStart); (11.8020833333333 : 9.16429768880208 : JumpEnd); (12 : 9.16429768880208)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Factor/Factor_MosharekatInfactor" />
+      <nodes>
+        <classShapeMoniker Id="c76f4aa6-b2d8-4eb6-a5a4-f589e476dfce" />
+        <classShapeMoniker Id="b1902763-81ba-4f80-9160-eebf427b8983" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(10.75 : 18.4622907642545); (11.59375 : 18.4622907642545); (11.59375 : 18.75)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/MemberDarmanghah/MemberDarmanghah_Pardakht" />
+      <nodes>
+        <classShapeMoniker Id="349e9773-fcb7-4ace-af1f-e6200d94f309" />
+        <classShapeMoniker Id="97e9c1f4-0614-4440-9d50-2c6a58035189" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 7.875); (1.75 : 7.65385050080128); (2.88541666666667 : 7.65385050080128 : JumpStart); (3.20833333333333 : 7.65385050080128 : JumpEnd); (3.5 : 7.65385050080128)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Group/Group_Semat_Work" />
+      <nodes>
+        <classShapeMoniker Id="f7a4a737-bd0a-47b0-be36-3953506a21c8" />
+        <classShapeMoniker Id="dc68ba71-2c70-40fc-96f8-e481b854971d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 6.29840811423277); (2.94282499098765 : 6.88746758455783 : JumpStart); (2.99467500901235 : 7.04586377582711 : JumpEnd); (3.125 : 7.44399251302083); (3.125 : 15.3469962565104); (9.66666666666667 : 15.3469962565104 : JumpStart); (9.83333333333333 : 15.3469962565104 : JumpEnd); (14.5 : 15.3469962565104)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Semat/Semat_Hozor" />
+      <nodes>
+        <classShapeMoniker Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" />
+        <classShapeMoniker Id="1e02b72c-fccc-4ad0-affd-4f24103d9e33" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 6.67350062825521); (2.88541666666667 : 6.67350062825521 : JumpStart); (3.05208333333333 : 6.67350062825521 : JumpEnd); (8.44791666666667 : 6.67350062825521 : JumpStart); (8.61458333333333 : 6.67350062825521 : JumpEnd); (11.71875 : 6.67350062825521); (11.71875 : 13.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Semat/Semat_Member_Semat" />
+      <nodes>
+        <classShapeMoniker Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" />
+        <classShapeMoniker Id="776848ba-21e8-4e43-83d9-26495db6d244" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 7.06899251302083); (1.75 : 7.29840811423277); (2.88541666666667 : 7.29840811423277 : JumpStart); (3.16067717669985 : 7.29840811423277 : JumpEnd); (3.5 : 7.29840811423277)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Semat/Semat_Semat_Work" />
+      <nodes>
+        <classShapeMoniker Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" />
+        <classShapeMoniker Id="dc68ba71-2c70-40fc-96f8-e481b854971d" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 17.2444507421875); (14.9687475 : 17.2444507421875); (14.9687475 : 16.5401025390625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Shift/Shift_Hozor" />
+      <nodes>
+        <classShapeMoniker Id="5603576f-5b91-4eef-82d9-38c3137d7f7a" />
+        <classShapeMoniker Id="1e02b72c-fccc-4ad0-affd-4f24103d9e33" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 6.24299831412761); (15.25 : 6.24299831412761); (15.25 : 10.625); (16.5 : 10.625); (16.5 : 11)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Semat/Semat_ShiftSematVal" />
+      <nodes>
+        <classShapeMoniker Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" />
+        <classShapeMoniker Id="aca960df-e182-40a2-90fe-293a4d195fef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(13.75 : 16.892274140625); (17.03125 : 16.892274140625); (17.03125 : 12.7708968098958)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Shift/Shift_ShiftSematVal" />
+      <nodes>
+        <classShapeMoniker Id="5603576f-5b91-4eef-82d9-38c3137d7f7a" />
+        <classShapeMoniker Id="aca960df-e182-40a2-90fe-293a4d195fef" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 12.75); (5.875 : 12.375); (5.875 : 10.4719962565104); (6.25 : 10.4719962565104)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/ListDaroo/ListDaroo_WorkDaroo" />
+      <nodes>
+        <classShapeMoniker Id="4b09a3e6-f727-4824-88db-b1f6dd864555" />
+        <classShapeMoniker Id="09fbc2a1-c66c-429c-841c-4b066dcbf85a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 11.3997708374399); (6.0625 : 11.9622708374399); (6.0625 : 13.4239005533854); (6.25 : 13.4239005533854)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Work/Work_WorkVal" />
+      <nodes>
+        <classShapeMoniker Id="619aae53-245d-4ff5-a55c-0e1910459db6" />
+        <classShapeMoniker Id="6d7e4075-0a8d-463d-b166-574c0ff8942c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 9.65625); (9.25 : 9.65625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Work/Work_Factor" />
+      <nodes>
+        <classShapeMoniker Id="619aae53-245d-4ff5-a55c-0e1910459db6" />
+        <classShapeMoniker Id="c76f4aa6-b2d8-4eb6-a5a4-f589e476dfce" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 10.1109981282552); (6.25 : 10.1109981282552)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Work/Work_WorkDaroo" />
+      <nodes>
+        <classShapeMoniker Id="619aae53-245d-4ff5-a55c-0e1910459db6" />
+        <classShapeMoniker Id="09fbc2a1-c66c-429c-841c-4b066dcbf85a" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(1.75 : 9.06899251302083); (1.75 : 10.4815991210937); (3.04166666666667 : 10.4815991210937 : JumpStart); (3.20833333333333 : 10.4815991210937 : JumpEnd); (3.5 : 10.4815991210937)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Group/Group_Work" />
+      <nodes>
+        <classShapeMoniker Id="f7a4a737-bd0a-47b0-be36-3953506a21c8" />
+        <classShapeMoniker Id="619aae53-245d-4ff5-a55c-0e1910459db6" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="a84ba307-6235-4e27-97e1-f728fa9d332e" absoluteBounds="17.875, 7.375, 2, 2.3478011067708335">
+      <DataClassMoniker Name="/MyDBDataContext/TempKarkard" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5c0e158f-8b59-4860-b3d0-dfeb8b33071c" absoluteBounds="17.89, 7.8350000000000009, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d4a81f69-83d8-4f15-8d32-1fc57b737eb3" absoluteBounds="6.75, 2.75, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/MyDBDataContext/FactorGroup" />
+      <nestedChildShapes>
+        <elementListCompartment Id="43e76167-2cab-49dd-9477-ae49d96f8589" absoluteBounds="6.7650000000000006, 3.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.53125 : 5.48240397135417); (8.53125 : 8.9218725); (9.25 : 8.9218725)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/FactorGroup/FactorGroup_Factor" />
+      <nodes>
+        <classShapeMoniker Id="d4a81f69-83d8-4f15-8d32-1fc57b737eb3" />
+        <classShapeMoniker Id="c76f4aa6-b2d8-4eb6-a5a4-f589e476dfce" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="14a07cc4-882f-4094-8f4b-621cceb155dd" absoluteBounds="5.875, 16.875, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/MyDBDataContext/Bimeh" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e70ebd96-fa49-4cd9-8bec-1fdfa4d465fc" absoluteBounds="5.89, 17.335, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.0625 : 16.875); (7.0625 : 14.5978011067708)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Bimeh/Bimeh_WorkVal" />
+      <nodes>
+        <classShapeMoniker Id="14a07cc4-882f-4094-8f4b-621cceb155dd" />
+        <classShapeMoniker Id="6d7e4075-0a8d-463d-b166-574c0ff8942c" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="263b78fd-3ddb-492f-b6a4-8b8512fbff59" absoluteBounds="15.5, 6.75, 2, 2.9247054036458331">
+      <DataClassMoniker Name="/MyDBDataContext/TempFishBimar" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bf0e99cd-f638-491c-8d38-8c6788d79369" absoluteBounds="15.515, 7.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="af04d063-8b62-44cd-a539-eb68338ba9da" absoluteBounds="1.75, 3.125, 2, 1.9631982421875">
+      <DataClassMoniker Name="/MyDBDataContext/WorkSematVal" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a5cc53b1-5803-4a43-9f96-27fab0e96897" absoluteBounds="1.7649999999999997, 3.585, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.25 : 5.875); (2.25 : 5.0881982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Semat/Semat_WorkSematVal" />
+      <nodes>
+        <classShapeMoniker Id="32a5c6b8-c4ae-45a4-b4bf-1f4c195640ce" />
+        <classShapeMoniker Id="af04d063-8b62-44cd-a539-eb68338ba9da" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(3.5 : 9.95954706054685); (2.96875 : 9.95954706054685); (2.96875 : 5.0881982421875)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/MyDBDataContext/Work/Work_WorkSematVal" />
+      <nodes>
+        <classShapeMoniker Id="619aae53-245d-4ff5-a55c-0e1910459db6" />
+        <classShapeMoniker Id="af04d063-8b62-44cd-a539-eb68338ba9da" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="5fe0d035-c0a9-4824-a6a0-71124740cba9" absoluteBounds="16.25, 19.75, 2, 4.6554182942708326">
+      <DataClassMoniker Name="/MyDBDataContext/TempRiz" />
+      <nestedChildShapes>
+        <elementListCompartment Id="31aa8485-8448-47e4-b608-66b046758abb" absoluteBounds="16.265, 20.21, 1.9700000000000002, 4.095418294270833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,373 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ShDB" Class="MyDBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=.;Initial Catalog=ShDB;Integrated Security=True" SettingsObjectName="MapIdeaHub.My.MySettings" SettingsPropertyName="ShDBConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.BarnamehMahaneh" Member="BarnamehMahanehs">
+    <Type Name="BarnamehMahaneh">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="tarikh" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="shift" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShoglId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="KadrId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="AkharinTageerDahandeh" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WorkVals" Member="WorkVals">
+    <Type Name="WorkVal">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WorkId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="BimehId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PersentPardakht" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PersentTakhfif" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Geimat" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="GKol" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="PersentKadr" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Association Name="Work_WorkVal" Member="Work" ThisKey="WorkId" OtherKey="id" Type="Work" IsForeignKey="true" />
+      <Association Name="Bimeh_WorkVal" Member="Bimeh" ThisKey="BimehId" OtherKey="id" Type="Bimeh" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Factors" Member="Factors">
+    <Type Name="Factor">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Workid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="idDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UserLogined" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Ted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="GeimatVasayel" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="GeimatKol" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="GeimatKasrBimeh" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Pardakhti" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="ZakhirehTime" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="BimehId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="erjaBe" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SematId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FGroupID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsPrinted" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Takhfif" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tozihat" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="ValKart" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ValKarti" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Association Name="Factor_FactorSahm" Member="FactorSahms" ThisKey="id" OtherKey="FactorId" Type="FactorSahm" />
+      <Association Name="Factor_MosharekatInfactor" Member="MosharekatInfactors" ThisKey="id" OtherKey="Factorid" Type="MosharekatInfactor" />
+      <Association Name="Work_Factor" Member="Work" ThisKey="Workid" OtherKey="id" Type="Work" IsForeignKey="true" />
+      <Association Name="FactorGroup_Factor" Member="FactorGroup" ThisKey="FGroupID" OtherKey="id" Type="FactorGroup" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FactorSahm" Member="FactorSahms">
+    <Type Name="FactorSahm">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FactorId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MemberId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Val" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="SematID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Factor_FactorSahm" Member="Factor" ThisKey="FactorId" OtherKey="id" Type="Factor" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Groups" Member="Groups">
+    <Type Name="Group">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Association Name="Group_Semat_Work" Member="Semat_Works" ThisKey="id" OtherKey="WorkId" Type="Semat_Work" />
+      <Association Name="Group_Work" Member="Works" ThisKey="id" OtherKey="GroupId" Type="Work" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Hozors" Member="Hozors">
+    <Type Name="Hozor">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="PrId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SematId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ShiftId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ZamanBegin" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ZamanEnd" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="ZamanLenghtPercent" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Val" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Association Name="MemberDarmanghah_Hozor" Member="MemberDarmanghah" ThisKey="PrId" OtherKey="id" Type="MemberDarmanghah" IsForeignKey="true" />
+      <Association Name="Semat_Hozor" Member="Semat" ThisKey="SematId" OtherKey="id" Type="Semat" IsForeignKey="true" />
+      <Association Name="Shift_Hozor" Member="Shift" ThisKey="ShiftId" OtherKey="id" Type="Shift" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Kasrs" Member="Kasrs">
+    <Type Name="Kasr">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Val" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Karbar" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Shift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Tarikh_Shift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TypeKasr" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BedehiId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TasviyehDate_Shift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Tozihat" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="Onvan" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="FactorId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ListDaroos" Member="ListDaroos">
+    <Type Name="ListDaroo">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Olaviyyat" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="ListDaroo_WorkDaroo" Member="WorkDaroos" ThisKey="id" OtherKey="DarooId" Type="WorkDaroo" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Member_Semat" Member="Member_Semats">
+    <Type Name="Member_Semat">
+      <Column Name="SematID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="MemberID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="MemberDarmanghah_Member_Semat" Member="MemberDarmanghah" ThisKey="MemberID" OtherKey="id" Type="MemberDarmanghah" IsForeignKey="true" />
+      <Association Name="Semat_Member_Semat" Member="Semat" ThisKey="SematID" OtherKey="id" Type="Semat" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MemberDarmanghahs" Member="MemberDarmanghahs">
+    <Type Name="MemberDarmanghah">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="family" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="onvan" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="showit" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="nezamNo" Type="System.Int32" CanBeNull="false" />
+      <Association Name="MemberDarmanghah_Hozor" Member="Hozors" ThisKey="id" OtherKey="PrId" Type="Hozor" />
+      <Association Name="MemberDarmanghah_Member_Semat" Member="Member_Semats" ThisKey="id" OtherKey="MemberID" Type="Member_Semat" />
+      <Association Name="MemberDarmanghah_Pardakht" Member="Pardakhts" ThisKey="id" OtherKey="MemberId" Type="Pardakht" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MosharekatInfactor" Member="MosharekatInfactors">
+    <Type Name="MosharekatInfactor">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Factorid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SematId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsMosharekat" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Factor_MosharekatInfactor" Member="Factor" ThisKey="Factorid" OtherKey="id" Type="Factor" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Pardakhts" Member="Pardakhts">
+    <Type Name="Pardakht">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="val" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="MemberId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tozihat" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Association Name="MemberDarmanghah_Pardakht" Member="MemberDarmanghah" ThisKey="MemberId" OtherKey="id" Type="MemberDarmanghah" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.RizSettings" Member="RizSettings">
+    <Type Name="RizSetting">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="GroupId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Type" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Semat_Work" Member="Semat_Works">
+    <Type Name="Semat_Work">
+      <Column Name="WorkId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SematID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Group_Semat_Work" Member="Group" ThisKey="WorkId" OtherKey="id" Type="Group" IsForeignKey="true" />
+      <Association Name="Semat_Semat_Work" Member="Semat" ThisKey="SematID" OtherKey="id" Type="Semat" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Semats" Member="Semats">
+    <Type Name="Semat">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Association Name="Semat_Hozor" Member="Hozors" ThisKey="id" OtherKey="SematId" Type="Hozor" />
+      <Association Name="Semat_Member_Semat" Member="Member_Semats" ThisKey="id" OtherKey="SematID" Type="Member_Semat" />
+      <Association Name="Semat_Semat_Work" Member="Semat_Works" ThisKey="id" OtherKey="SematID" Type="Semat_Work" />
+      <Association Name="Semat_ShiftSematVal" Member="ShiftSematVals" ThisKey="id" OtherKey="SematId" Type="ShiftSematVal" />
+      <Association Name="Semat_WorkSematVal" Member="WorkSematVals" ThisKey="id" OtherKey="SematId" Type="WorkSematVal" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Shifts" Member="Shifts">
+    <Type Name="Shift">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Hours" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Shift_Hozor" Member="Hozors" ThisKey="id" OtherKey="ShiftId" Type="Hozor" />
+      <Association Name="Shift_ShiftSematVal" Member="ShiftSematVals" ThisKey="id" OtherKey="ShiftId" Type="ShiftSematVal" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ShiftSematVal" Member="ShiftSematVals">
+    <Type Name="ShiftSematVal">
+      <Column Name="ShiftId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SematId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ValSabet" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="DarsadTazrighat" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsMashroot" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Semat_ShiftSematVal" Member="Semat" ThisKey="SematId" OtherKey="id" Type="Semat" IsForeignKey="true" />
+      <Association Name="Shift_ShiftSematVal" Member="Shift" ThisKey="ShiftId" OtherKey="id" Type="Shift" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempBrKadr" Member="TempBrKadrs">
+    <Type Name="TempBrKadr">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="tarikh" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="memberN" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift1" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift2" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift3" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempBrMahaneh" Member="TempBrMahanehs">
+    <Type Name="TempBrMahaneh">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="semat" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="tarikh" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift1" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="shift3" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempFishs" Member="TempFishes">
+    <Type Name="TempFish">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Kadr" Type="System.String" DbType="NVarChar(350) NOT NULL" CanBeNull="false" />
+      <Column Name="ValMot" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="ValSabet" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempGroup" Member="TempGroups">
+    <Type Name="TempGroup">
+      <Column Name="id" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="tarkh" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="shift" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="groupName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="[All]" Member="All" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Sahm" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Baghi" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempShiftVaz" Member="TempShiftVazs">
+    <Type Name="TempShiftVaz">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh_Shift" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="WorkName" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="WorkVasayel" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="WorkVal" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Bimeh" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Sahm1" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Sahm2" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Semat1" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Semat2" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempValShifts" Member="TempValShifts">
+    <Type Name="TempValShift">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh_Shift" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Member" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Val" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Semat" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="ValSabet" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WorkDaroo" Member="WorkDaroos">
+    <Type Name="WorkDaroo">
+      <Column Name="WorkId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="DarooId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="ListDaroo_WorkDaroo" Member="ListDaroo" ThisKey="DarooId" OtherKey="id" Type="ListDaroo" IsForeignKey="true" />
+      <Association Name="Work_WorkDaroo" Member="Work" ThisKey="WorkId" OtherKey="id" Type="Work" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Works" Member="Works">
+    <Type Name="Work">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="GroupId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Geimat" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="PardakhtPercent" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MKH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="Work_WorkVal" Member="WorkVals" ThisKey="id" OtherKey="WorkId" Type="WorkVal" />
+      <Association Name="Work_Factor" Member="Factors" ThisKey="id" OtherKey="Workid" Type="Factor" />
+      <Association Name="Work_WorkDaroo" Member="WorkDaroos" ThisKey="id" OtherKey="WorkId" Type="WorkDaroo" />
+      <Association Name="Work_WorkSematVal" Member="WorkSematVals" ThisKey="id" OtherKey="WorkId" Type="WorkSematVal" />
+      <Association Name="Group_Work" Member="Group" ThisKey="GroupId" OtherKey="id" Type="Group" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempKarkard" Member="TempKarkards">
+    <Type Name="TempKarkard">
+      <Column Name="id" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="nameFamily" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Sabet" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Karkard" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Base" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Tarikh" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Shift" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Pardakh" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.FactorGroups" Member="FactorGroups">
+    <Type Name="FactorGroup">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="NameFamily" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Tel" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="shift" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Tarikh" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="sex" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Tozihat" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Nation" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="PrimaryBimeh" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="FactorGroup_Factor" Member="Factors" ThisKey="id" OtherKey="FGroupID" Type="Factor" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Bimehs" Member="Bimehs">
+    <Type Name="Bimeh">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="idToken" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="isPrimary" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Bimeh_WorkVal" Member="WorkVals" ThisKey="id" OtherKey="BimehId" Type="WorkVal" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempFishBimar" Member="TempFishBimars">
+    <Type Name="TempFishBimar">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Erja" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Faliyyat" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Val" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Shomareh" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Tozihat" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+      <Column Name="Bimeh" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Ted" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Vasayal" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="PrimaryBimeh" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WorkSematVal" Member="WorkSematVals">
+    <Type Name="WorkSematVal">
+      <Column Name="WorkId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SematId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ShiftId" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Darsad" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SharteTajviz" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ValSabet" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Semat_WorkSematVal" Member="Semat" ThisKey="SematId" OtherKey="id" Type="Semat" IsForeignKey="true" />
+      <Association Name="Work_WorkSematVal" Member="Work" ThisKey="WorkId" OtherKey="id" Type="Work" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TempRiz" Member="TempRizs">
+    <Type Name="TempRiz">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Tarikh_Shift" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Semat1" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Semat2" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Name1" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Name2" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="NameBimar" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Visit" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Tazrig" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Tozihat" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="Vasayel" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="sahm1" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="sahm2" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="AmaliDr" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="AmaliPr" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="Semat3" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Name3" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="ValKart" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="ValAll" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="BimehVal" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>
